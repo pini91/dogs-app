@@ -1,7 +1,11 @@
-import dogImage from '../assets/dogs.jpg';
+import dogImage from '../assets/many-dogs.jpg';
 
-function DogImage() {
-  return <img src={dogImage} alt="Dog" className='rounded mx-auto d-block img-fluid img-thumbnail col-md-7' max-width/>;
+interface Props{
+  isImgVisible: boolean;
+}
+
+function DogImage({isImgVisible}:Props) {
+  return <img src={dogImage} alt="Dog" className={ isImgVisible?'rounded mx-auto d-block img-fluid img-thumbnail col-md-7':'d-none'} />;
 }
 
 export default DogImage
