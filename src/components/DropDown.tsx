@@ -1,8 +1,7 @@
-
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 
 interface Props{
-    children: React.ReactNode;
+    children: ReactNode;
     isVisible:boolean;
     onClick:()=>void;
     onClose:()=> void;
