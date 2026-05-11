@@ -1,40 +1,37 @@
 import { ReactNode } from 'react';
 
-interface Props{
-    children: ReactNode;
-    isVisible:boolean;
-    onClick:()=>void;
-    onClose:()=> void;
+interface Props {
+  children: ReactNode;
+  isVisible: boolean;
+  onClick: () => void;
+  onClose: () => void;
 }
 
-function DropDown({children,isVisible, onClick, onClose}:Props) {
-    return(
-        <div className='dropdown'>
-            <button className='btn btn-primary dropdown-toggle ms-4' type='button' data-bs-toggle='dropdown' onClick={onClick}>Dogs
-            </button>
-            <button type='button' 
-                className='btn-close ' 
-                data-bs-dismiss='alert' 
-                aria-label='Close' 
-                onClick={onClose} 
-                style={{
-                    display:isVisible?'inline':'none'
-                }}
-            ></button>
-            <div className ='dropdown-content '>
-                <ul className='dropdown-menu  list-unstyled' 
-                style={{
-                    display: isVisible?'grid' : 'none',
-                    gridTemplateColumns: 'repeat(9, 1fr)',
-                    // gap: '10px',
-                    // width: '400px' 
-                }}
-                >
-                    {children}
-                </ul>
+function DropDown({ children, isVisible, onClick, onClose }: Props) {
+  return (
+    <>
+      <button className="btn-browse" onClick={onClick}>
+        Browse Breeds
+      </button>
+
+      {isVisible && (
+        <>
+          <div className="dropdown-overlay" onClick={onClose} />
+          <div className="breeds-panel">
+            <div className="breeds-panel-header">
+              <h3 className="breeds-panel-title">Select a Breed</h3>
+              <button className="btn-close-panel" onClick={onClose} aria-label="Close">
+                &#x2715;
+              </button>
             </div>
-        </div> 
-    )
+            <ul className="breeds-grid">
+              {children}
+            </ul>
+          </div>
+        </>
+      )}
+    </>
+  );
 }
 
-export default DropDown
+export default DropDown;
